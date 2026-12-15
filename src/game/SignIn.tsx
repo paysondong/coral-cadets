@@ -3,16 +3,12 @@ import "./SignUp.css";
 import { useNavigate } from "react-router";
 import { retrieveUser, signIn } from "./UserUtil";
 import { useGoogleLogin } from '@react-oauth/google';
-import { isMobile } from "react-device-detect";
 
 function SignIn() {
   const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
 
   const navigate = useNavigate();
-  console.log(process.env);
-
-
 
   const login = useGoogleLogin({
     onSuccess: codeResponse => {
@@ -30,7 +26,7 @@ function SignIn() {
     if (user !== null) {
       navigate("/game");
     }
-  }, []);
+  }, [navigate]);
 
   return (
     <div className="sign-up">
@@ -55,7 +51,7 @@ function SignIn() {
       
       <div>
         <img
-          className="logo"
+          className="logo" alt="CoralCadets"
           src="images/logo.png"
           width={64}
           height={64}

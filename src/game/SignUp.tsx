@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./SignUp.css";
 import { createUser } from "./UserUtil";
 import { useNavigate } from "react-router";
-import { GoogleOAuthProvider, useGoogleLogin } from '@react-oauth/google';
+import { useGoogleLogin } from '@react-oauth/google';
 
 
 function SignUp() {
@@ -45,7 +45,7 @@ function SignUp() {
         </div>
         <div>
           <img
-            className="logo"
+            className="logo" alt="CoralCadets"
             src="images/logo.png"
             width={64}
             height={64}

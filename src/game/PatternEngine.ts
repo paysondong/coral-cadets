@@ -25,8 +25,9 @@ export function collectMatchLines(types: number[][]): PatternPoint[][] {
       let end = start + 1;
       while (end < types[i].length && types[i][end] === type) end++;
       if (type > 0 && end - start >= 3) {
+        const first = start;
         lines.push(
-          Array.from({ length: end - start }, (_, offset) => ({ i, j: start + offset }))
+          Array.from({ length: end - first }, (_, offset) => ({ i, j: first + offset }))
         );
       }
       start = end;
@@ -41,8 +42,9 @@ export function collectMatchLines(types: number[][]): PatternPoint[][] {
       let end = start + 1;
       while (end < types.length && types[end][j] === type) end++;
       if (type > 0 && end - start >= 3) {
+        const first = start;
         lines.push(
-          Array.from({ length: end - start }, (_, offset) => ({ i: start + offset, j }))
+          Array.from({ length: end - first }, (_, offset) => ({ i: first + offset, j }))
         );
       }
       start = end;

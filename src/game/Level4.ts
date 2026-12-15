@@ -2,27 +2,9 @@ import { Scene } from "phaser";
 import { constant } from "./Constant";
 import { Level } from "./Level";
 
-const matrix: [
-  [number, number, number, number, number, number, number, number, number],
-  [number, number, number, number, number, number, number, number, number],
-  [number, number, number, number, number, number, number, number, number],
-  [number, number, number, number, number, number, number, number, number],
-  [number, number, number, number, number, number, number, number, number],
-  [number, number, number, number, number, number, number, number, number],
-  [number, number, number, number, number, number, number, number, number],
-  [number, number, number, number, number, number, number, number, number],
-  [number, number, number, number, number, number, number, number, number]
-] = [
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-];
+import { levelMask } from "./reef/Shapes";
+
+const matrix = levelMask(4);
 
 export class Level4 extends Level {
   constructor(scene: Scene, moveCallback: () => void) {
