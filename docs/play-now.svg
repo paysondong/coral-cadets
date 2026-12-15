@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="58" viewBox="0 0 196 58" role="img" aria-label="Play Now">
+  <title>Play Now</title>
+  <defs>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#039ab7"/><stop offset="1" stop-color="#03548a"/>
+    </linearGradient>
+    <linearGradient id="pearl" x2="0" y2="1">
+      <stop stop-color="#ffef8f"/><stop offset="1" stop-color="#ffac28"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="2" width="194" height="55" rx="27" fill="#003d63"/>
+  <rect x="2.5" y="2" width="191" height="50" rx="25" fill="url(#water)" stroke="#5af1ea" stroke-width="2.5"/>
+  <path d="M27 15Q24 13 24 18V36Q24 40 28 38L44 29Q48 27 44 24Z" fill="url(#pearl)" stroke="#ffeeba" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="113" y="35" font-family="Verdana,Arial,sans-serif" font-size="23" font-weight="bold" fill="white" text-anchor="middle">Play Now</text>
+</svg>
