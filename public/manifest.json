@@ -1,6 +1,6 @@
 {
-  "short_name": "CoralCadet",
-  "name": "CoralCadet — Pattern Reef",
+  "short_name": "CoralCadets",
+  "name": "CoralCadets — My Living Reef",
   "icons": [
     {
       "src": "images/logo.png",
@@ -8,9 +8,10 @@
       "sizes": "340x340"
     }
   ],
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "theme_color": "#02131f",
-  "background_color": "#010a10"
+  "background_color": "#010a10",
+  "scope": "./"
 }
