@@ -16,14 +16,14 @@
     "react-dom": "^18.2.0",
     "react-router": "^6.15.0",
     "react-router-dom": "^6.15.0",
-    "react-scripts": "^5.0.1",
+    "react-scripts": "5.0.1",
     "typescript": "^5.1.6",
-    "web-vitals": "^3.4.0",
-    "react-device-detect": "^2.2.3"
+    "web-vitals": "^3.4.0"
   },
   "scripts": {
     "start": "react-scripts start --inline=false",
     "build": "react-scripts build",
+    "standalone": "npm run build && node scripts/standalone.cjs",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "postinstall": "patch-package"

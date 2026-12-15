@@ -20,7 +20,13 @@ I want the game to be fun first. The math shows up in patterns and visual effect
 
 ## What's in the game?
 
-The current version builds on the original game, keeping its nine levels, ocean characters, debris tiles, fish animations, sounds, and board shapes.
+**My reef** starts with bare sand and rock. Matches grow seagrass, staghorn coral and other habitats. Complete a level to welcome its permanent addition to the lagoon. In the final dives a green turtle finds the first meadow, and a manta ray crosses the channel.
+
+Open **My reef** at any time to compare the original seabed with the current lagoon. Pick a species in the journal to revisit its arrival. The eye button hides the controls for an unobstructed view. These visits preserve the current board.
+
+Matches and chains contribute energy even on retries. Your best collection count for the current stage also contributes to growth. Replaying earlier levels adds energy, while finishing the current level completes that stage. Both the board and the reef are saved on this device.
+
+The playable Reef preview keeps the original nine board shapes, sound effects, and match patterns. The classic game is available at `/?classic` when running the web build.
 
 - **Match 3:** make a regular match.
 - **Match 4:** trigger `PULSE` to clear neighboring cells.
@@ -30,7 +36,9 @@ The current version builds on the original game, keeping its nine levels, ocean 
 - **Fill the Bloom meter:** trigger `REEF BLOOM` for extra points and background coral growth.
 - **Choose a reef skin:** change the visual theme.
 
-Swap tiles by swiping or selecting two neighboring tiles. Invalid swaps do not cost a move, and completing the goal ends the level immediately. If the board has no available moves, `CURRENT SHIFT` reshuffles it.
+Swipe or tap two neighbors. You can also focus a piece with the keyboard, navigate with the arrows, and press Shift plus an arrow to swap. Invalid swaps are free. If the board has no available moves, `CURRENT SHIFT` deals a fresh board.
+
+Collect both targets to unlock the next reef. Save moves and complete the optional pattern challenge to earn extra stars. Choose **Reef map** to replay unlocked levels. Your current board, stars and skin are saved in the browser. Starting another level replaces the current board.
 
 ## A growing project
 
@@ -51,6 +59,8 @@ npm start
 
 Open `http://localhost:3000` in your browser. Desktop and mobile use the same responsive game entry point.
 
+Run `npm run standalone` to package the preview, including fonts, music and artwork, in `build/CoralCadets-Reef.html`. Open it directly in a browser to play offline. Local file saves and the web version use separate storage.
+
 To create a production build:
 
 ```bash
@@ -61,7 +71,8 @@ npm run build
 
 ```text
 src/game/
-├── Game.tsx              # Game entry screen
+├── reef/                 # Responsive game, turn logic and shared board shapes
+├── Game.tsx              # Classic game entry screen
 ├── SceneLevel.ts         # HUD, visual effects, win/loss screens, and Bloom
 ├── Level.ts              # Level structure, color combinations, and goals
 ├── LevelUtils.ts         # Tile swapping and falling logic
@@ -72,8 +83,8 @@ src/game/
 └── menu/                 # Game menu
 ```
 
-The original image and audio assets remain in `public/images` and `public/audio`.
+The original image and audio assets remain in `public/images` and `public/audio`. The [new artwork](docs/reef-art.md) and font licenses are in `public/reef`. See the [loading and test notes](docs/living-reef.md) for the browser build.
 
-## Current version
+## Published version
 
 **v0.2.0 — Reef Skins (Stage 1)** adds lightweight, player-selectable visual themes while preserving the existing gameplay and assets. See [release notes](RELEASE_NOTES_v0.2.0.md) and the [roadmap](STAGE_ROADMAP.md).
