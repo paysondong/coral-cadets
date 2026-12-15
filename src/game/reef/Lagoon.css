@@ -1,0 +1,743 @@
+.reef {
+  background: linear-gradient(165deg, #1cc8ea, #047cae 66%, #055982);
+}
+.reef .water {
+  isolation: isolate;
+  z-index: -1;
+}
+.water .restored {
+  transition:
+    opacity 0.72s ease,
+    filter 0.55s;
+}
+.water .biome {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.biome img {
+  width: 100%;
+  display: block;
+  pointer-events: none;
+}
+.biome .plant {
+  width: var(--w);
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform-origin: 50% 100%;
+  transform: translate(-50%, -100%) scaleX(var(--flip)) scale(var(--size));
+  transition: transform 0.48s cubic-bezier(0.24, 0.95, 0.38, 1.2);
+}
+.biome .plant img {
+  transform-origin: 50% 100%;
+  animation: take-root 0.52s ease-out;
+}
+@keyframes take-root {
+  from {
+    transform: scale(0.15);
+    opacity: 0;
+  }
+}
+.visitor {
+  position: absolute;
+  width: var(--width);
+  animation: drift ease-in-out infinite alternate;
+}
+.visitor img {
+  transform: translate(-50%, -50%) scaleX(var(--flip)) scale(var(--size));
+  transition: transform 0.6s;
+}
+@keyframes drift {
+  0% {
+    transform: translate3d(-4vw, -2vh, 0);
+  }
+  50% {
+    transform: translate3d(0, 2.3vh, 0);
+  }
+  100% {
+    transform: translate3d(6vw, -2vh, 0);
+  }
+}
+.water:not(.panorama) .swim-6 {
+  top: 19% !important;
+  left: 86% !important;
+  width: 10% !important;
+}
+.water:not(.panorama) .swim-7 {
+  top: 81% !important;
+  left: 19% !important;
+  width: 11% !important;
+}
+.water:not(.panorama) .swim-0 {
+  left: 8% !important;
+  top: 17% !important;
+}
+.water:not(.panorama) .swim-3 {
+  left: 93% !important;
+  top: 35% !important;
+}
+.reef .habitat-button,
+.reef .nursery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(#077fa0ed, #034c79f2);
+  border: 2px solid #84fff1;
+  box-shadow:
+    0 0 0 2px #014365,
+    0 5px 0 1px #01385a,
+    inset 0 3px 0 #7cefff55,
+    0 7px 14px #02366044;
+  border-radius: 40px;
+  gap: 9px;
+  padding: 0 15px 0 5px;
+  height: var(--orb);
+  text-shadow: 0 2px 0 #09385a;
+}
+.reef .habitat-button:hover,
+.reef .nursery:hover,
+.lagoon button:enabled:hover {
+  filter: brightness(1.12);
+}
+.habitat-medal {
+  width: calc(0.89 * var(--orb));
+  filter: drop-shadow(0 2px 1px #01354b);
+}
+.habitat-text {
+  text-align: left;
+  font: normal clamp(16px, 1.32vw, 22px)/1 var(--chunk);
+  display: grid;
+  gap: 4px;
+}
+.habitat-text strong {
+  font-weight: 400;
+  white-space: nowrap;
+}
+.habitat-button b {
+  font: normal clamp(16px, 1.32vw, 22px)/1 var(--chunk);
+  color: #ffe87b;
+}
+.habitat-line {
+  display: block;
+  height: 7px;
+  border-radius: 6px;
+  background: #003355;
+  box-shadow: 0 1px 0 #ffffff73;
+  overflow: hidden;
+}
+.habitat-line > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(#aeff9f, #13e3aa);
+  transition: width 0.32s ease-out;
+}
+.reef .nursery {
+  position: absolute;
+  bottom: clamp(24px, 4vh, 47px);
+  left: 3.6vw;
+  height: auto;
+  max-width: 30vw;
+  gap: 8px;
+  border-radius: 22px;
+  padding: 7px 10px 7px 7px;
+  text-align: left;
+}
+.nursery-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(42px, 4.3vw, 72px);
+  aspect-ratio: 1;
+  border-radius: 16px;
+  background: linear-gradient(#178fb4, #005181);
+  box-shadow: inset 0 2px 3px #00465f;
+}
+.nursery-icon img {
+  width: 96%;
+  filter: drop-shadow(0 2px 1px #03456b);
+}
+.nursery-copy {
+  display: grid;
+  gap: 5px;
+  width: clamp(155px, 14.5vw, 240px);
+}
+.nursery-copy > span:first-child {
+  font: normal clamp(16px, 1.29vw, 22px)/1.05 var(--chunk);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nursery-copy b {
+  font-weight: 400;
+  color: #ffed78;
+  animation: count 0.3s;
+}
+.nursery-copy small {
+  color: #c6fffa;
+  font:
+    normal clamp(12px, 0.92vw, 16px)/1 Nunito,
+    sans-serif;
+}
+.nursery > svg {
+  width: 18px;
+}
+.dive-map small {
+  display: block;
+  color: #b2f6ff;
+  font-size: 11px;
+}
+.reef .lagoon {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.lagoon .water-shade {
+  background: linear-gradient(#00386245, transparent 22% 74%, #00243c45);
+}
+.view-tools,
+.lagoon-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  margin: clamp(20px, 4vh, 46px) 3.6vw;
+}
+.lagoon-title {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  text-shadow: var(--shadow);
+  -webkit-text-stroke: 4px #03456e;
+  paint-order: stroke fill;
+}
+.lagoon h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font: normal clamp(30px, 3vw, 49px)/1 var(--chunk);
+  -webkit-text-stroke: 6px #03456e;
+}
+.lagoon h2 .piece {
+  width: 1.15em;
+  filter: drop-shadow(0 0.08em #03456e);
+}
+.lagoon-title > span {
+  font-size: clamp(14px, 1.25vw, 19px);
+}
+.view-nav {
+  display: flex;
+  gap: 13px;
+}
+.view-tools .compare {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50px;
+  background: #003d65ce;
+  box-shadow:
+    0 4px 0 #044469,
+    inset 0 3px 5px #001a40aa;
+  border: 2px solid #a4fcff;
+  display: flex;
+  padding: 4px;
+}
+.compare button {
+  font: normal clamp(16px, 1.4vw, 22px) var(--chunk);
+  padding: 8px 20px;
+  min-width: 6em;
+  text-shadow: 0 2px #033556;
+  border-radius: 50px;
+}
+.compare button[aria-pressed="true"] {
+  background: linear-gradient(#fff083, #ffb223);
+  color: #723409;
+  box-shadow: inset 0 1px #fff8ad;
+  text-shadow: 0 1px #fff5a2;
+}
+.lagoon-info {
+  margin-top: 0;
+  background: linear-gradient(135deg, #003958ee, #034372ed 55%, #015f7cee);
+  border: 2px solid #78f4f7;
+  box-shadow:
+    0 0 0 2px #004064,
+    0 7px 0 #003756,
+    inset 0 3px #57ddd530,
+    0 10px 27px #0534617d;
+  border-radius: 26px;
+  gap: 2.3vw;
+  padding: clamp(14px, 1.55vw, 27px) 2vw;
+  align-self: center;
+  width: 92.8%;
+  max-width: 1550px;
+}
+.reef-log {
+  flex: 1;
+  min-width: 0;
+}
+.reef-log .kicker {
+  color: #8fffe5;
+  font-size: clamp(13px, 1vw, 17px);
+}
+.win-stars {
+  color: #ffde6a;
+  letter-spacing: 2px;
+  margin-right: 6px;
+}
+.reef-log h3 {
+  font: normal clamp(23px, 2vw, 36px)/1.15 var(--chunk);
+  text-shadow: var(--shadow);
+  margin: 5px 0;
+}
+.reef-log p {
+  font-size: clamp(13px, 1vw, 17px);
+  line-height: 1.36;
+  color: #e7ffff;
+  margin: 0;
+  max-width: 41em;
+}
+.species-strip {
+  display: flex;
+  gap: clamp(5px, 0.5vw, 10px);
+}
+.species-strip button {
+  position: relative;
+  width: clamp(34px, 3.6vw, 66px);
+  aspect-ratio: 1;
+  border: 2px solid #65cedf88;
+  border-radius: 30%;
+  display: grid;
+  place-items: center;
+  background: #012a51aa;
+}
+.species-strip img {
+  width: 97%;
+  filter: drop-shadow(0 2px #00284e);
+}
+.species-strip button:disabled svg {
+  opacity: 0.6;
+  width: 43%;
+  color: #c5edff;
+}
+.species-strip button[aria-pressed="true"] {
+  border-color: #ffed73;
+  background: #008bbf;
+  box-shadow: 0 0 11px #fbda5d99;
+  transform: translateY(-5px);
+}
+.species-strip b {
+  position: absolute;
+  bottom: -5px;
+  right: -4px;
+  background: #09b793;
+  border-radius: 50%;
+  width: 35%;
+  height: 35%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 1px #87ffda;
+}
+.species-strip b svg {
+  width: 80%;
+  height: 80%;
+  stroke-width: 4;
+}
+.lagoon-actions {
+  display: grid;
+  gap: 9px;
+  justify-items: center;
+}
+.lagoon-actions .aqua-button {
+  background: linear-gradient(#ffeb7a, #ffae1b 65%, #fb8910);
+  border-color: #fff39f;
+  width: auto;
+  white-space: nowrap;
+  font: normal clamp(19px, 1.6vw, 29px)/1 var(--chunk);
+  padding: 0 0.85em;
+  gap: 4px;
+  text-shadow: 0 2px 0 #9c4a05;
+  box-shadow:
+    0 0 0 2px #93451e,
+    0 5px 0 1px #903f0b,
+    inset 0 3px #fff6,
+    inset 0 -4px 0 #ea6c0477;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px #aa500e;
+}
+.lagoon-actions svg {
+  width: 1em;
+  stroke-width: 3.5;
+  filter: drop-shadow(0 2px #b5520c);
+}
+.lagoon-actions .details {
+  font-size: 14px;
+  padding: 5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lagoon.quiet :is(.lagoon-info, .lagoon-title, .compare, .return) {
+  visibility: hidden;
+  pointer-events: none;
+}
+.lagoon.quiet .view-nav .orb:first-child {
+  opacity: 0.55;
+}
+@media (max-width: 1100px) {
+  .nursery-icon {
+    width: 36px;
+  }
+  .nursery-copy {
+    width: 151px;
+  }
+  .nursery-copy > span:first-child {
+    font-size: 14px;
+  }
+  .reef .nursery {
+    gap: 6px;
+    left: 2.5vw;
+    max-width: 31vw;
+  }
+  .species-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .species-strip button {
+    width: clamp(36px, 4vw, 45px);
+  }
+}
+@media (max-height: 670px) and (orientation: landscape) {
+  .reef .nursery {
+    bottom: 9px;
+    left: 2vw;
+    padding: 4px 6px;
+    gap: 3px;
+    max-width: 27vw;
+    border-radius: 15px;
+  }
+  .nursery-icon {
+    width: 26px;
+  }
+  .nursery-copy {
+    width: 17.5vw;
+  }
+  .nursery-copy > span:first-child {
+    font-size: clamp(10px, 1.5vw, 15px);
+  }
+  .nursery-copy small,
+  .nursery > svg,
+  .habitat-text,
+  .deck .map span {
+    display: none;
+  }
+  .deck .map {
+    width: var(--orb);
+    padding: 0;
+  }
+  .reef .habitat-button {
+    gap: 2px;
+    padding: 0 9px 0 2px;
+  }
+  .habitat-button b {
+    font-size: 14px;
+  }
+  .view-tools,
+  .lagoon-info {
+    margin: 12px 3vw;
+  }
+  .lagoon-title > span {
+    font-size: 12px;
+  }
+  .lagoon h2 {
+    font-size: 24px;
+  }
+  .compare button {
+    font-size: 14px;
+    padding: 4px 10px;
+    min-width: 63px;
+  }
+  .lagoon-info {
+    padding: 10px 13px;
+    gap: 12px;
+    border-radius: 16px;
+  }
+  .reef-log p {
+    font-size: 11px;
+  }
+  .reef-log h3 {
+    font-size: 18px;
+    margin: 2px 0;
+  }
+  .reef-log .kicker {
+    font-size: 11px;
+  }
+  .species-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .species-strip button {
+    width: clamp(26px, 4.2vw, 43px);
+  }
+  .lagoon-actions .aqua-button {
+    font-size: 16px;
+    padding: 0 0.52em;
+  }
+  .lagoon-actions .details {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .water img,
+  .water .visitor {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.reef .guidance {
+  width: 110%;
+  left: -5%;
+}
+@media (orientation: portrait), (max-width: 787px) and (min-height: 671px) {
+  .reef .sound,
+  .habitat-text {
+    display: none;
+  }
+  .reef .habitat-button {
+    padding: 0 0.45em 0 0.18em;
+    font-size: 13px;
+    gap: 2px;
+  }
+  .habitat-button b {
+    font-size: 14px;
+  }
+  .reef .nursery {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(var(--footer) - 77px);
+    width: min(68vw, 355px);
+    max-width: none;
+    padding: 3px 7px 3px 4px;
+    gap: 5px;
+    border-radius: 15px;
+  }
+  .nursery-copy {
+    width: auto;
+    flex: 1;
+    gap: 4px;
+  }
+  .nursery-copy > span:first-child {
+    font-size: clamp(14px, 4vw, 19px);
+  }
+  .nursery-copy small,
+  .meter .bloom-line,
+  .meter .track {
+    display: none;
+  }
+  .reef .water .plant {
+    width: calc(var(--w) * 1.55);
+  }
+  .reef .panorama .biome {
+    bottom: 23%;
+    mask-image: linear-gradient(#000 0 91%, transparent);
+  }
+  .reef .panorama .paint {
+    height: 80%;
+  }
+  .reef .panorama .water-shade {
+    background: linear-gradient(transparent 59%, #003b65 84%);
+  }
+  .reef .panorama .visitor {
+    width: calc(var(--width) * 1.45);
+  }
+  .panorama .swim-7 {
+    left: 34% !important;
+    top: 31% !important;
+  }
+  .panorama .swim-6 {
+    left: 68% !important;
+    top: 38% !important;
+  }
+  .panorama .swim-0 {
+    top: 47% !important;
+  }
+  .reef .water:not(.panorama) .biome {
+    mask-image: linear-gradient(#000 0 82%, transparent 90%);
+    bottom: 0;
+  }
+  .reef .water:not(.panorama) .swim-6 {
+    top: 78% !important;
+    left: 86% !important;
+    width: 21% !important;
+  }
+  .reef .water:not(.panorama) .swim-7 {
+    top: 78% !important;
+    left: 11% !important;
+    width: 20% !important;
+  }
+  .reef .quiet .panorama .paint {
+    height: 100%;
+  }
+  .reef .quiet .panorama .biome {
+    mask-image: none;
+    bottom: 0;
+  }
+  .reef .quiet .panorama .water-shade {
+    background: transparent;
+  }
+  .view-tools {
+    margin: 20px 5vw;
+  }
+  .lagoon h2 {
+    font-size: 29px;
+  }
+  .lagoon-title > span {
+    font-size: 13px;
+  }
+  .view-nav {
+    gap: 11px;
+  }
+  .view-tools .compare {
+    top: calc(100% + 13px);
+    padding: 3px;
+  }
+  .compare button {
+    font-size: 15px;
+    min-width: 73px;
+    padding: 6px 11px;
+  }
+  .lagoon-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 15px 14px 14px;
+    margin: 0 0 3.3dvh;
+    width: min(93%, 580px);
+    text-align: center;
+  }
+  .reef-log p {
+    font-size: clamp(13px, 3.2vw, 16px);
+  }
+  .reef-log h3 {
+    font-size: clamp(23px, 5vw, 31px);
+  }
+  .species-strip {
+    display: flex;
+    gap: 1.15vw;
+    max-width: 100%;
+    justify-content: center;
+    width: 100%;
+  }
+  .species-strip button {
+    width: min(8.2vw, 52px);
+    min-width: 0;
+  }
+  .lagoon-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .lagoon-actions .aqua-button {
+    height: 42px;
+    font-size: 19px;
+  }
+  .lagoon-actions .details {
+    font-size: 13px;
+  }
+  .deck .habitat-medal {
+    display: block;
+    width: calc(var(--orb) * 0.74);
+  }
+  .nursery-icon {
+    width: clamp(30px, 4.2dvh, 38px);
+    position: relative;
+    border-radius: 50%;
+    background: conic-gradient(#79ffec var(--bloom), #022f56 0);
+  }
+  .nursery-icon::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: #0e78a2;
+  }
+  .nursery-icon img,
+  .nursery-icon .piece {
+    width: 85%;
+    position: relative;
+  }
+  .meter {
+    bottom: calc(var(--footer) - 27px);
+  }
+  .meter .guidance {
+    font-size: clamp(13px, 3.5vw, 17px);
+    bottom: 5px;
+  }
+  .reef .water .paint {
+    background-size: 124% 100%;
+    background-position: center;
+  }
+  .reef .water .restored {
+    background-size: cover;
+  }
+  .reef .habitat-button b svg {
+    height: 17px;
+    width: 17px;
+  }
+  .deck h1 {
+    font-size: clamp(17px, 6.15vw, 43px);
+  }
+}
+@media (orientation: portrait) and (max-height: 670px) {
+  .lagoon-info {
+    gap: 11px;
+    padding: 10px;
+  }
+  .reef-log p {
+    font-size: 12px;
+  }
+  .reef-log h3 {
+    font-size: 20px;
+  }
+  .lagoon-actions .aqua-button {
+    height: 36px;
+    font-size: 17px;
+  }
+
+  .reef .nursery {
+    bottom: calc(var(--footer) - 68px);
+    padding-block: 2px;
+  }
+  .reef .meter {
+    bottom: calc(var(--footer) - 25px);
+  }
+  .nursery-icon {
+    width: 27px;
+  }
+  .deck h1 {
+    font-size: 5.6vw;
+  }
+  .panorama .swim-7 {
+    top: 36% !important;
+  }
+  .panorama .swim-6 {
+    top: 42% !important;
+  }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+  .deck .habitat-medal {
+    width: 20px;
+  }
+  .deck nav {
+    gap: 7px;
+  }
+  .deck .habitat-button b {
+    font-size: 12px;
+  }
+}

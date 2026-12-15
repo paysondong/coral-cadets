@@ -1,0 +1,388 @@
+/* Use the width of the phone for all nine columns. The outer stroke and
+   shadow are outside the tile boxes, so leave a margin around the board. */
+@media (orientation: portrait) and (max-width: 600px) {
+  .reef.tall-board {
+    --available: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+    --deck: clamp(50px, max(7dvh, 11vw), 66px);
+    --rail: clamp(74px, 10dvh, 89px);
+    --overhead: calc(var(--rail) + 36px);
+    --footer: clamp(182px, 22dvh, 197px);
+    --tool: clamp(42px, calc(var(--footer) * 0.28), 54px);
+    --cell: min(
+      calc(94vw / var(--cols)),
+      calc((var(--available) - var(--deck) - var(--overhead) - var(--footer)) / var(--rows))
+    );
+  }
+  .tall-board .game-area {
+    padding-top: var(--overhead);
+  }
+  .tall-board .deck h1 {
+    font-size: min(5.5vw, 30px);
+  }
+  .tall-board .stats {
+    top: 17px;
+    padding-top: 13px;
+  }
+  .tall-board .level-name {
+    font-size: clamp(14px, 4vw, 18px);
+  }
+  .tall-board .stats .goals .piece {
+    width: clamp(27px, 4dvh, 38px);
+  }
+  .tall-board .stats .goals b {
+    font-size: clamp(16px, 4.3vw, 20px);
+  }
+  .tall-board .tally strong {
+    font-size: clamp(19px, 5vw, 27px);
+  }
+  .tall-board .boosters {
+    bottom: clamp(10px, 1.7dvh, 19px);
+  }
+  .tall-board .boosters button {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .tall-board .nursery {
+    bottom: calc(var(--footer) - 88px);
+    padding-block: 2px;
+  }
+  .tall-board .nursery-icon {
+    width: clamp(29px, 4dvh, 38px);
+  }
+  .tall-board .meter {
+    bottom: calc(var(--footer) - 34px);
+  }
+  .tall-board .meter .guidance {
+    font-size: 14px;
+    bottom: 0;
+  }
+}
+
+/* On short screens put the lagoon meter beside the three tools. */
+@media (orientation: portrait) and (max-width: 600px) and (max-height: 775px) {
+  .reef.tall-board {
+    --overhead: calc(var(--rail) + 38px);
+    --footer: 105px;
+    --tool: 40px;
+  }
+  .tall-board .boosters {
+    width: 51%;
+    left: auto;
+    right: 4%;
+    bottom: 12px;
+    transform: none;
+    gap: 0;
+    justify-content: space-between;
+  }
+  .tall-board .boosters button {
+    font-size: 12px;
+    gap: 7px;
+    min-width: 44px;
+  }
+  .tall-board .boosters b {
+    font-size: 12px;
+  }
+  .tall-board .nursery {
+    left: 3%;
+    width: 39%;
+    bottom: 15px;
+    height: 50px;
+    transform: none;
+    padding: 4px 6px;
+    gap: 4px;
+  }
+  .tall-board .nursery > svg {
+    display: none;
+  }
+  .tall-board .nursery-icon {
+    width: 28px;
+  }
+  .tall-board .nursery-copy > span:first-child {
+    font-size: clamp(12px, 3.4vw, 15px);
+  }
+  .tall-board .nursery-copy {
+    gap: 3px;
+  }
+  .tall-board .nursery-copy .habitat-line {
+    height: 5px;
+  }
+  .tall-board .meter {
+    bottom: 75px;
+  }
+  .tall-board .meter .guidance {
+    font-size: 13px;
+    bottom: 0;
+  }
+}
+@media (orientation: portrait) and (max-width: 600px) and (max-height: 689px) {
+  .reef.tall-board {
+    --deck: clamp(47px, 10vw, 60px);
+    --rail: clamp(55px, 9dvh, 63px);
+    --overhead: calc(var(--rail) + 25px);
+    --footer: 94px;
+    --tool: 36px;
+  }
+  .tall-board .stats {
+    top: 8px;
+    padding: 2px 4px;
+    gap: 2px;
+    border-radius: 16px;
+  }
+  .tall-board .stats .level-name {
+    position: static;
+    transform: none;
+    min-height: 36px;
+    font-size: 14px;
+    width: 22%;
+    margin: 0;
+    gap: 1px;
+  }
+  .tall-board .stats .moves {
+    width: 18%;
+    gap: 1px;
+  }
+  .tall-board .stats .moves strong {
+    font-size: 24px;
+  }
+  .tall-board .stats .tally {
+    width: 23%;
+    gap: 3px;
+  }
+  .tall-board .stats .tally strong {
+    font-size: clamp(16px, 5vw, 23px);
+  }
+  .tall-board .stats .goals {
+    padding: 0;
+    width: 36%;
+    height: 95%;
+  }
+  .tall-board .stats .goals b {
+    font-size: 15px;
+  }
+  .tall-board .stats .goals .piece {
+    width: clamp(26px, 4.6dvh, 31px);
+  }
+  .tall-board .stats > div > span {
+    font-size: 10px;
+  }
+  .tall-board .boosters {
+    bottom: 7px;
+  }
+  .tall-board .nursery {
+    bottom: 10px;
+  }
+  .tall-board .meter {
+    bottom: 67px;
+  }
+  .tall-board .meter .guidance {
+    font-size: 12px;
+  }
+}
+
+/* When browser controls leave very little height, use the two empty
+   corners beside the top row. The level and nursery still open both maps. */
+@media (orientation: portrait) and (max-width: 600px) and (max-height: 545px) {
+  .reef.tall-board {
+    --deck: 0px;
+    --orb: 34px;
+  }
+  .tall-board .game-area {
+    grid-row: 2;
+  }
+  .tall-board .deck {
+    position: absolute;
+    inset: calc(env(safe-area-inset-top, 0px) + var(--overhead) - 5px) 0 auto;
+    padding: 0 4vw;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .tall-board .deck h1,
+  .tall-board .deck .map,
+  .tall-board .deck .habitat-button {
+    display: none;
+  }
+  .tall-board .deck nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .tall-board .deck button {
+    pointer-events: auto;
+  }
+}
+
+/* In landscape the header and footer move into the unused side columns.
+   Keep the same board orientation and gravity when the phone rotates. */
+@media (orientation: landscape) and (max-height: 520px) and (min-aspect-ratio: 3/2) {
+  .reef.tall-board {
+    --deck: 0px;
+    --footer: 0px;
+    --inset: max(0px, calc(env(safe-area-inset-bottom, 0px) - 12px));
+    --cell: calc((100dvh - 27px - var(--inset)) / var(--rows));
+    --side: calc((100vw - var(--cell) * var(--cols)) / 2);
+    --rail: min(164px, calc(var(--side) - 29px));
+    --orb: clamp(32px, 9dvh, 40px);
+    --tool: clamp(38px, 11dvh, 54px);
+  }
+  .tall-board .deck {
+    position: absolute;
+    inset: 0 0 auto;
+    padding: 0;
+    height: 15dvh;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .tall-board .deck h1 {
+    width: calc(var(--side) - 16px - env(safe-area-inset-left, 0px));
+    margin-left: calc(8px + env(safe-area-inset-left, 0px));
+    justify-content: center;
+    font-size: min(4.9dvh, calc(var(--side) * 0.13));
+  }
+  .tall-board .deck nav {
+    width: var(--side);
+    padding-right: env(safe-area-inset-right, 0px);
+    justify-content: center;
+    gap: clamp(7px, 1.8vw, 14px);
+  }
+  .tall-board .deck button {
+    pointer-events: auto;
+  }
+  .tall-board .deck .sound,
+  .tall-board .deck .map span,
+  .tall-board .deck .habitat-button {
+    display: none;
+  }
+  .tall-board .deck .map {
+    padding: 0;
+    width: var(--orb);
+  }
+  .tall-board .game-area {
+    grid-row: 2;
+    padding-bottom: calc(4px + var(--inset));
+  }
+  .tall-board .stats {
+    right: auto;
+    left: calc((var(--side) - var(--rail)) / 2);
+    bottom: 51%;
+    margin-bottom: 0;
+  }
+  .tall-board .boosters {
+    left: auto;
+    right: 0;
+    width: var(--side);
+    bottom: 50%;
+    gap: 3.2dvh;
+  }
+  .tall-board .boosters button {
+    font-size: clamp(12px, 3.5dvh, 16px);
+    gap: 6px;
+  }
+  .tall-board .nursery {
+    left: calc((var(--side) - var(--rail)) / 2);
+    width: var(--rail);
+    max-width: none;
+    bottom: 4.5dvh;
+  }
+  .tall-board .nursery-icon {
+    width: 25px;
+  }
+  .tall-board .nursery-copy {
+    flex: 1;
+    width: auto;
+    gap: 3px;
+  }
+  .tall-board .nursery-copy > span:first-child {
+    font-size: clamp(11px, 3.8dvh, 14px);
+    line-height: 1.04;
+  }
+  .tall-board .nursery-copy b {
+    display: inline-block;
+  }
+  .tall-board .meter {
+    width: calc(var(--rail) - 14px);
+    left: auto;
+    right: calc((var(--side) - var(--rail)) / 2);
+    transform: none;
+    bottom: 4.5dvh;
+  }
+  .tall-board .bloom-line {
+    font-size: 13px;
+    margin-left: 15px;
+  }
+  .tall-board .meter .guidance {
+    display: none;
+  }
+  .tall-board .track {
+    height: 10px;
+    padding: 0;
+  }
+  .tall-board .track .piece {
+    width: 29px;
+    left: -13px;
+  }
+}
+@media (orientation: landscape) and (max-height: 295px) and (min-aspect-ratio: 3/2) {
+  .tall-board .stats .goals > span {
+    display: none;
+  }
+  .tall-board .stats .moves,
+  .tall-board .stats .tally,
+  .tall-board .boosters button {
+    flex-direction: row;
+    justify-content: center;
+    gap: 8px;
+  }
+  .tall-board .boosters button {
+    gap: 14px;
+  }
+  .tall-board .boosters {
+    align-items: flex-start;
+    width: auto;
+    right: calc(var(--side) / 2);
+    transform: translate(50%, 50%);
+    gap: 4dvh;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) and (min-aspect-ratio: 3/2) and (max-aspect-ratio: 5/3) {
+  .tall-board .nursery-icon {
+    display: none;
+  }
+  .tall-board .bloom-line {
+    font-size: 11px;
+    margin-inline: 0;
+  }
+}
+
+/* The compact meter has room for a species name and percentage. */
+.nursery .short-label {
+  display: none;
+}
+@media (orientation: portrait) and (max-width: 600px) and (max-height: 775px),
+  (orientation: landscape) and (max-height: 520px) and (min-aspect-ratio: 3/2) {
+  .tall-board .nursery .full-label {
+    display: none;
+  }
+  .tall-board .nursery .short-label {
+    display: inline;
+  }
+}
+@media (pointer: coarse) {
+  .tall-board .token:active {
+    background: #fff78140;
+    box-shadow:
+      inset 0 0 0 2px #fff381,
+      0 0 8px #fff186;
+  }
+}
+@media (orientation: landscape) and (min-height: 466px) and (max-height: 520px) and (min-aspect-ratio: 3/2) {
+  .tall-board .stats {
+    gap: 5px;
+    padding-bottom: 7px;
+  }
+  .tall-board .stats .goals {
+    padding: 4px 0;
+  }
+  .tall-board .stats .level-name {
+    font-size: 17px;
+  }
+}
