@@ -2,6 +2,18 @@
 
 **A coral-themed match-3 game, started in seventh grade and still growing.**
 
+<p align="center">
+  <a href="https://paysondong.github.io/coral-cadets/"><img src="docs/play-now.svg" width="196" alt="Play Now"></a>
+</p>
+
+<p align="center">Play in your browser on a phone or computer. Your progress stays on this device.</p>
+
+Match three pieces to grow your first seagrass. Over nine dives, turn this stretch of bare sand into a home for butterflyfish, a green turtle and a manta ray.
+
+| At the start | After four dives | After nine dives |
+| :---: | :---: | :---: |
+| ![Sunlight over sand and bare rocks](docs/seabed.jpg) | ![Butterflyfish above new staghorn and table corals](docs/coral.jpg) | ![A green turtle and manta ray swimming over the restored reef](docs/lagoon.jpg) |
+
 ## It started with an actual coral
 
 In seventh grade, I joined a coral adoption program while visiting the St. Regis in the Maldives. I got to place my adopted coral underwater myself. After the trip, the nonprofit involved in the program sent regular updates, so I could keep following what happened to it.
@@ -20,13 +32,15 @@ I want the game to be fun first. The math shows up in patterns and visual effect
 
 ## What's in the game?
 
+[![Play CoralCadets. Level seven shows a starfish-shaped board and the growing reef.](docs/play.jpg)](https://paysondong.github.io/coral-cadets/)
+
 **My reef** starts with bare sand and rock. Matches grow seagrass, staghorn coral and other habitats. Complete a level to welcome its permanent addition to the lagoon. In the final dives a green turtle finds the first meadow, and a manta ray crosses the channel.
 
 Open **My reef** at any time to compare the original seabed with the current lagoon. Pick a species in the journal to revisit its arrival. The eye button hides the controls for an unobstructed view. These visits preserve the current board.
 
 Matches and chains contribute energy even on retries. Your best collection count for the current stage also contributes to growth. Replaying earlier levels adds energy, while finishing the current level completes that stage. Both the board and the reef are saved on this device.
 
-The playable Reef preview keeps the original nine board shapes, sound effects, and match patterns. The classic game is available at `/?classic` when running the web build.
+Living Reef keeps the original nine board shapes, sound effects, and match patterns. To open the classic game on a local build, visit `/?classic`.
 
 - **Match 3:** make a regular match.
 - **Match 4:** trigger `PULSE` to clear neighboring cells.
@@ -59,13 +73,17 @@ npm start
 
 Open `http://localhost:3000` in your browser. Desktop and mobile use the same responsive game entry point.
 
-Run `npm run standalone` to package the preview, including fonts, music and artwork, in `build/CoralCadets-Reef.html`. Open it directly in a browser to play offline. Local file saves and the web version use separate storage.
+Run `npm run standalone` to package the game, including fonts, music and artwork, in `build/CoralCadets-Reef.html`. Open it directly in a browser to play offline. Local file saves and the web version use separate storage.
 
 To create a production build:
 
 ```bash
 npm run build
 ```
+
+## Publishing the game
+
+[Publish CoralCadets](https://github.com/paysondong/coral-cadets/actions/workflows/pages.yml) tests and builds game updates pushed to `main`, then publishes the build to GitHub Pages. Changes limited to documentation and screenshots skip deployment. You can also run the workflow manually from `main`.
 
 ## Find your way around the code
 
